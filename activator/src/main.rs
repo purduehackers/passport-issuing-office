@@ -15,5 +15,5 @@ fn main() -> Result<(), zgui::Error> {
             }
             .hello { font-size: 32px; font-weight: 700; }"
         ))
-        .run(|| view! { text(class = "hello") {"Hello"} })
+        .run(|| view! { text(class = "hello") {""} })
 }

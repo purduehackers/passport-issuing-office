@@ -41,11 +41,13 @@ const fieldsOf = (r: NonNullable<typeof latest>) => ({
         Passport Issuing Office
       </h1>
     ) : (
-      <section class="grid min-h-[70dvh] items-center gap-12 py-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <section class="grid flex-1 items-center gap-12 py-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <div class="relative z-10 flex flex-col items-start gap-6">
           <h1 class="enter ph-headline text-6xl leading-[0.9] md:text-8xl" style="--i: 0">
             Passport Issuing Office
           </h1>
+          <p class="enter max-w-[26ch] text-[17px] leading-[1.4] [text-shadow:0_1px_3px_rgb(251_247_236/0.9)] md:text-[19px] dark:[text-shadow:0_1px_3px_rgb(0_0_0/0.9)]" style="--i: 1">
+            Design your Purdue Hackers passport!          </p>
           <div class="enter" style="--i: 2">
             <DitherButton href="/login">Sign in with ID</DitherButton>
           </div>

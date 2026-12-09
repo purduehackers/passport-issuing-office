@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Button from "../components/ph/Button.astro";
-import Footer from "../components/ph/Footer.astro";
+import Icon from "../components/ph/Icon.astro";
 import Link from "../components/ph/Link.astro";
 import Navbar from "../components/ph/Navbar.astro";
 import Airport from "../components/Airport.astro";
@@ -30,11 +30,20 @@ const returnTo = encodeURIComponent(Astro.url.pathname + Astro.url.search);
       content="Design the biographical page of your Purdue Hackers passport."
     />
     <title>{title ? `${title} · Passport Issuing Office` : "Passport Issuing Office"}</title>
+    <script is:inline>
+      try {
+        if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");
+      } catch {}
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col bg-background font-sans text-foreground antialiased">
     <Airport dim={calm} />
     <Navbar links={links} current={current}>
       <Fragment slot="actions">
+        <Button variant="ghost" size="sm" class="px-2" data-theme-toggle aria-label="Switch to day">
+          <Icon name="sun" class="hidden size-5 dark:block" />
+          <Icon name="moon" class="size-5 dark:hidden" />
+        </Button>
         {
           user ? (
             <form method="post" action="/logout" class="flex items-center gap-3">
@@ -52,22 +61,45 @@ const returnTo = encodeURIComponent(Astro.url.pathname + Astro.url.search);
       </Fragment>
     </Navbar>
 
-    <main class="relative z-10 flex-1 px-6 pb-16 md:px-8">
-      <div class="mx-auto w-full max-w-6xl"><slot /></div>
+    <main class="relative z-10 flex flex-1 flex-col px-6 pb-10 md:px-8">
+      <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col"><slot /></div>
     </main>
 
-    <div class="relative z-10 px-6 md:px-8">
-      <Footer
-        class="mx-auto w-full max-w-6xl"
-        links={[
-          { label: "Purdue Hackers ID", href: "https://id.purduehackers.com" },
-          { label: "Source", href: "https://github.com/purduehackers/passport-issuing-office" },
-        ]}
-      >
-        <p>
-          Pixel icons from the <Link href="https://pixeliconlibrary.com">HackerNoon Pixel Icon Library</Link>, CC BY 4.0.
-        </p>
-      </Footer>
-    </div>
+    <p class="credits relative z-10 px-6 pb-5 text-right font-mono text-[11px] leading-[1.5] md:px-8">
+      <Link href="https://github.com/purduehackers/passport-issuing-office">Source</Link>
+      <span aria-hidden="true" class="mx-1">·</span>
+      Pixel icons by <Link href="https://pixeliconlibrary.com">HackerNoon</Link>, CC BY 4.0
+    </p>
   </body>
 </html>
+
+<style>
+  .credits {
+    color: rgb(0 0 0 / 0.7);
+    text-shadow: 0 1px 2px rgb(251 247 236 / 0.9);
+  }
+
+  :global(.dark) .credits {
+    color: rgb(255 255 255 / 0.7);
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const label = () => button?.setAttribute("aria-label", root.classList.contains("dark") ? "Switch to day" : "Switch to night");
+  label();
+  let fade = 0;
+  button?.addEventListener("click", () => {
+    const dark = !root.classList.contains("dark");
+    root.classList.add("theme-fade");
+    root.classList.toggle("dark", dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {}
+    label();
+    clearTimeout(fade);
+    fade = window.setTimeout(() => root.classList.remove("theme-fade"), 1200);
+  });
+</script>

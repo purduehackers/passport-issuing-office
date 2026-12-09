@@ -22,6 +22,28 @@
   src: url("../assets/fonts/OCRB-Regular.ttf") format("truetype");
 }
 
+/* The light theme uses yellow as its accent, like the dark theme. */
+:root {
+  --primary: var(--ph-yellow);
+  --primary-foreground: var(--ph-black);
+}
+
+:root:not(.dark) .ph-dither-btn:not([data-tone="dark"]) {
+  --pixel: var(--ph-yellow);
+  --label: var(--ph-black);
+  --label-hover: var(--ph-yellow);
+}
+
+/* While the theme changes, colors fade along with the sunrise in the background. */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-fade,
+  .theme-fade * {
+    transition-property: color, background-color, border-color, text-decoration-color, fill, box-shadow, text-shadow !important;
+    transition-duration: 1s !important;
+    transition-timing-function: ease !important;
+  }
+}
+
 /* The printed data page. Sizes are in data page points (1/472 of its width). */
 .data-page {
   container-type: inline-size;
