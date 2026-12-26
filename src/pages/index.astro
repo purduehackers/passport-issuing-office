@@ -1,4 +1,5 @@
 ---
+import Link from "../components/ph/Link.astro";
 import Layout from "../layouts/Layout.astro";
 import DataPage from "../components/DataPage.astro";
 import Editor from "../components/Editor.astro";
@@ -47,10 +48,14 @@ const fieldsOf = (r: NonNullable<typeof latest>) => ({
             Passport Issuing Office
           </h1>
           <p class="enter max-w-[26ch] text-[17px] leading-[1.4] [text-shadow:0_1px_3px_rgb(251_247_236/0.9)] md:text-[19px] dark:[text-shadow:0_1px_3px_rgb(0_0_0/0.9)]" style="--i: 1">
-            Design your Purdue Hackers passport!          </p>
+            Design your Purdue Hackers passport! It’s a handmade booklet with an NFC chip.
+          </p>
           <div class="enter" style="--i: 2">
             <DitherButton href="/login">Sign in with ID</DitherButton>
           </div>
+          <Link class="enter" style="--i: 3" href="https://blog.purduehackers.com/posts/papers-please">
+            How we make our passports
+          </Link>
         </div>
         <div class="hidden sm:block">
           <PassportHero />
