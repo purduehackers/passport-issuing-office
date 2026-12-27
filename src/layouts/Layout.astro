@@ -17,7 +17,7 @@ const { title, current, calm = !!Astro.locals.user } = Astro.props;
 const user = Astro.locals.user;
 const publicPage = !user && current === "/" && !Astro.url.searchParams.has("error");
 const pageTitle = title ? `${title} · Passport Issuing Office` : "Passport Issuing Office | Purdue Hackers";
-const description = "Design your Purdue Hackers passport, a handmade community booklet with an NFC chip. Sign in with Purdue Hackers ID to create your page and request a passport.";
+const description = "Design the biographical page of your Purdue Hackers passport. Sign in with Purdue Hackers ID to work on your design.";
 const canonical = "https://passports.purduehackers.com/";
 const links = isAdmin(user) ? [{ label: "Requests", href: "/admin" }] : [];
 const returnTo = encodeURIComponent(Astro.url.pathname + Astro.url.search);
