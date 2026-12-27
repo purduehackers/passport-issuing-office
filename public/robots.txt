@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /auth/
+Disallow: /portraits/
+Disallow: /login
+Disallow: /logout
+
+Sitemap: https://passports.purduehackers.com/sitemap.xml

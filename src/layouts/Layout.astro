@@ -15,6 +15,10 @@ type Props = {
 
 const { title, current, calm = !!Astro.locals.user } = Astro.props;
 const user = Astro.locals.user;
+const publicPage = !user && current === "/" && !Astro.url.searchParams.has("error");
+const pageTitle = title ? `${title} · Passport Issuing Office` : "Passport Issuing Office | Purdue Hackers";
+const description = "Design the biographical page of your Purdue Hackers passport. Sign in with Purdue Hackers ID to work on your design.";
+const canonical = "https://passports.purduehackers.com/";
 const links = isAdmin(user) ? [{ label: "Requests", href: "/admin" }] : [];
 const returnTo = encodeURIComponent(Astro.url.pathname + Astro.url.search);
 ---
@@ -25,11 +29,17 @@ const returnTo = encodeURIComponent(Astro.url.pathname + Astro.url.search);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta
-      name="description"
-      content="Design the biographical page of your Purdue Hackers passport."
-    />
-    <title>{title ? `${title} · Passport Issuing Office` : "Passport Issuing Office"}</title>
+    <title>{pageTitle}</title>
+    {publicPage ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta name="description" content={description} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+      </>
+    ) : <meta name="robots" content="noindex, nofollow" />}
     <script is:inline>
       try {
         if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark");

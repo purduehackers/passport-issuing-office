@@ -19,6 +19,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
     headers: {
       "content-type": file.contentType,
       "cache-control": "private, max-age=86400, immutable",
+      "x-robots-tag": "noindex, noimageindex",
       "x-content-type-options": "nosniff",
     },
   });
